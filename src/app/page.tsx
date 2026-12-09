@@ -13,7 +13,6 @@ export default async function HandshakeDashboard() {
   const userId = currentUser?.id || ''
 
   const handshakes = await prisma.handshake.findMany({
-    where: userId ? { OR: [{ duoCreatorId: userId }, { duoPartnerId: userId }] } : { duoCreatorId: userId },
     include: {
       duoCreator: { select: { id: true, name: true, email: true } },
       duoPartner: { select: { id: true, name: true, email: true } },
