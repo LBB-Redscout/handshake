@@ -135,7 +135,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     teamExperience: initialData?.teamExperience || '',
     esExperience: initialData?.esExperience || '',
     nonNegotiable: initialData?.nonNegotiable || '',
-    decisionsJoint: initialData?.decisionsJoint || '',
+    decisionsJoint: initialData?.decisionsJoint || '[]',
     tensionAreas: initialData?.tensionAreas || '',
     csRole: initialData?.csRole || '',
     stratDesignRole: initialData?.stratDesignRole || '',
@@ -147,8 +147,8 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     stratDesignFeedback: initialData?.stratDesignFeedback || '',
     csWhenHard: initialData?.csWhenHard || '',
     stratDesignWhenHard: initialData?.stratDesignWhenHard || '',
-    esTrigger: initialData?.esTrigger || '',
-    earlyWarning: initialData?.earlyWarning || '',
+    esTrigger: initialData?.esTrigger || '[]',
+    earlyWarning: initialData?.earlyWarning || '[]',
     growthOpportunity: initialData?.growthOpportunity || '',
     growthCadence: initialData?.growthCadence || '',
     feedbackDuoRealtime: initialData?.feedbackDuoRealtime || '',
@@ -201,7 +201,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
       if (field === 'commitment1') { set('commitment1', lines[0]||''); if(lines[1]) set('commitment2', lines[1]); if(lines[2]) set('commitment3', lines[2]) }
       else if (field === 'esRole') { set('esRole', lines[0]||''); if(lines[1]) set('esInvolvement', lines[1]) }
       else if (field === 'clientsExperience') { set('clientsExperience', lines[0]?.replace(/^For clients:\s*/i,'')||''); if(lines[1]) set('teamExperience', lines[1]?.replace(/^For the team:\s*/i,'')||''); if(lines[2]) set('esExperience', lines[2]?.replace(/^For the ES:\s*/i,'')||'') }
-      else if (field === 'decisionsJoint') { set('decisionsJoint', lines[0]||''); if(lines[1]) set('tensionAreas', lines[1]) }
+      else if (field === 'decisionsJoint') { if(lines[1]) set('tensionAreas', lines[1]) }
       else if (field === 'csRole') { set('csRole', lines[0]?.replace(/^CS:\s*/i,'')||''); if(lines[1]) set('stratDesignRole', lines[1]?.replace(/^Strategy\/Design:\s*/i,'')||'') }
       else if (field === 'csEnergy') { set('csEnergy', lines[0]||''); if(lines[1]) set('stratDesignEnergy', lines[1]); if(lines[2]) set('csFeedback', lines[2]); if(lines[3]) set('stratDesignFeedback', lines[3]); if(lines[4]) set('csWhenHard', lines[4]); if(lines[5]) set('stratDesignWhenHard', lines[5]) }
       else if (field === 'duoSyncTrigger') { set('duoSyncTrigger', lines[0]||''); if(lines[1]) set('esTrigger', lines[1]); if(lines[2]) set('earlyWarning', lines[2]) }
@@ -287,12 +287,10 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
                 { name: 'Ash Schaffer', email: 'ash@redscout.com' },
                 { name: 'Flora Chan', email: 'flora@redscout.com' },
                 { name: 'Ivan Kayser', email: 'ivan@redscout.com' },
-                { name: 'Jasmeet Gill', email: 'jasmeet.gill@redscout.com' },
                 { name: 'Jessica Manganelli', email: 'jess@redscout.com' },
                 { name: 'Katie Banaszak', email: 'katie.banaszak@redscout.com' },
                 { name: 'LBB', email: 'leah.brierbienstock@redscout.com' },
                 { name: 'Lucie Hajian', email: 'lucie.hajian@redscout.com' },
-                { name: 'Michael Keany', email: 'michael.keany@redscout.com' },
                 { name: 'Ryan Barton', email: 'ryan.barton@redscout.com' },
               ].map(u => <option key={u.email} value={u.email}>{u.name}</option>)}
             </select>
@@ -455,13 +453,40 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         </div>
         )}
 
-        <Field label="We escalate to the Executive Sponsor when:" name="esTrigger" placeholder="e.g., Client confidence is at risk / Scope has expanded beyond what we can absorb" value={form.esTrigger!} onChange={set} />
+        <div>
+          <label style={labelStyle}>We escalate to the Executive Sponsor when:</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {['Client confidence is at risk', 'Scope has expanded beyond what we can absorb', 'The relationship is strained', 'A key deliverable is in jeopardy', 'There is a budget or commercial issue'].map(value => {
+              const selected: string[] = (() => { try { return JSON.parse(form.esTrigger || '[]') } catch { return [] } })()
+              const checked = selected.includes(value)
+              return (
+                <label key={value} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                  <input type="checkbox" checked={checked} onChange={() => {
+                    const next = checked ? selected.filter(m => m !== value) : [...selected, value]
+                    set('esTrigger', JSON.stringify(next))
+                  }} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, marginTop: 2, cursor: 'pointer' }} />
+                  {value}
+                </label>
+              )
+            })}
+          </div>
+        </div>
         <Field label="Any additional Executive Sponsor comments from Duo review (optional)" name="esComments" placeholder="ES notes and sign-off comments..." value={(form as any).esComments || ''} onChange={set} />
 
         <div style={dividerStyle} />
         <SectionHeader title="Growth Accountability" aiKey="growth" field="growthOpportunity" />
         <Field label="The white whale — the big thing we're building toward on this account:" name="growthOpportunity" placeholder="e.g., Become their primary strategic partner / Unlock a dedicated innovation budget..." value={form.growthOpportunity!} onChange={set} />
-        <Field label="How we'll make sure growth doesn't get buried under delivery:" name="growthCadence" placeholder="e.g., It's a standing agenda item in our weekly Duo check-in" value={form.growthCadence!} onChange={set} />
+        <div>
+          <label style={labelStyle}>How we'll make sure growth doesn't get buried under delivery:</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {['Standing agenda item in every Duo check-in', 'Monthly growth review', 'At key project milestones', 'Quarterly account review'].map(opt => (
+              <label key={opt} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                <input type="radio" name="growthCadence" checked={form.growthCadence === opt} onChange={() => set('growthCadence', opt)} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, cursor: 'pointer' }} />
+                {opt}
+              </label>
+            ))}
+          </div>
+        </div>
 
         <div style={dividerStyle} />
         <SectionHeader title="What Great Looks Like" aiKey="greatLooks" field="clientsExperience" />
@@ -469,11 +494,50 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         <Field label="For the team" name="teamExperience" placeholder="e.g., They know what's expected and when" value={form.teamExperience!} onChange={set} />
         <Field label="What does success look like for the ES?" name="esExperience" placeholder="e.g., They feel informed, connected, and proud of what the team delivered" value={form.esExperience!} onChange={set} />
         <Field label="The one thing we cannot let slip on this account" name="nonNegotiable" placeholder="e.g., What's the non-negotiable?" value={form.nonNegotiable!} onChange={set} />
-        <Field label="The early warning signs that this account is in trouble:" name="earlyWarning" placeholder="Early warning signs include..." value={form.earlyWarning!} onChange={set} />
+        <div>
+          <label style={labelStyle}>The early warning signs that this account is in trouble:</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {['Client goes quiet or slows to respond', 'Scope creep without a budget conversation', 'Team feels burnt out or resentful', 'Feedback has stopped coming in', "We've stopped proactively communicating", 'Deliverables are being delayed'].map(value => {
+              const selected: string[] = (() => { try { return JSON.parse(form.earlyWarning || '[]') } catch { return [] } })()
+              const checked = selected.includes(value)
+              return (
+                <label key={value} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                  <input type="checkbox" checked={checked} onChange={() => {
+                    const next = checked ? selected.filter(m => m !== value) : [...selected, value]
+                    set('earlyWarning', JSON.stringify(next))
+                  }} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, marginTop: 2, cursor: 'pointer' }} />
+                  {value}
+                </label>
+              )
+            })}
+          </div>
+        </div>
 
-        <div style={dividerStyle} />
+        <div style={{ marginTop: 48, marginBottom: 48, display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{ flex: 1, borderTop: '1px solid #1a1a18' }} />
+          <div style={{ fontSize: 10, fontWeight: 700, color: '#1a1a18', textTransform: 'uppercase', letterSpacing: '0.1em', whiteSpace: 'nowrap' }}>Internal to the Duo — not shared with ES</div>
+          <div style={{ flex: 1, borderTop: '1px solid #1a1a18' }} />
+        </div>
+
         <SectionHeader title="Decision Rights" aiKey="decisions" field="decisionsJoint" />
-        <Field label="What decisions require both of us in the room?" name="decisionsJoint" placeholder="Both of us need to be present for..." value={form.decisionsJoint!} onChange={set} />
+        <div>
+          <label style={labelStyle}>What decisions require both of us in the room?</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {['Scope changes', 'Pricing and commercial conversations', 'Creative direction', 'Staffing and resourcing', 'Client escalations', 'New project proposals'].map(value => {
+              const selected: string[] = (() => { try { return JSON.parse(form.decisionsJoint || '[]') } catch { return [] } })()
+              const checked = selected.includes(value)
+              return (
+                <label key={value} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                  <input type="checkbox" checked={checked} onChange={() => {
+                    const next = checked ? selected.filter(m => m !== value) : [...selected, value]
+                    set('decisionsJoint', JSON.stringify(next))
+                  }} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, marginTop: 2, cursor: 'pointer' }} />
+                  {value}
+                </label>
+              )
+            })}
+          </div>
+        </div>
         <Field label="Where do we expect tension and how will we handle it?" name="tensionAreas" placeholder="e.g., Design ambition vs. scope reality / Client pressure vs. craft integrity" value={form.tensionAreas!} onChange={set} />
 
         <div style={dividerStyle} />
@@ -494,8 +558,28 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
           </div>
         </div>
 
-        <Field label="When the client pushes scope or timelines, we:" name="clientPushResponse" placeholder="e.g., Agree to discuss offline" value={form.clientPushResponse!} onChange={set} />
-        <Field label="How we disagree in front of a client:" name="clientDisagreement" placeholder="e.g., We don't. We park it and align offline." value={form.clientDisagreement!} onChange={set} />
+        <div>
+          <label style={labelStyle}>When the client pushes scope or timelines, we:</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {['Discuss offline and come back with a united front', 'One of us takes the lead and the other follows', 'Ask for more context before committing to anything', 'Flag it as something we need to look into'].map(opt => (
+              <label key={opt} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                <input type="radio" name="clientPushResponse" checked={form.clientPushResponse === opt} onChange={() => set('clientPushResponse', opt)} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, cursor: 'pointer' }} />
+                {opt}
+              </label>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label style={labelStyle}>How we disagree in front of a client:</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {["We don't — we park it and align offline", 'One of us defers to the other in the room', 'We acknowledge the tension and table it for later', 'We each speak, then sync after'].map(opt => (
+              <label key={opt} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                <input type="radio" name="clientDisagreement" checked={form.clientDisagreement === opt} onChange={() => set('clientDisagreement', opt)} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, cursor: 'pointer' }} />
+                {opt}
+              </label>
+            ))}
+          </div>
+        </div>
 
         <div style={dividerStyle} />
         <SectionHeader title="How We Work Together" aiKey="workTogether" field="csEnergy" />
