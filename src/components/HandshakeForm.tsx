@@ -379,22 +379,6 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         </div>
 
         <div style={dividerStyle} />
-        <div style={sectionTitleStyle}>Client Relationship Rhythm</div>
-        <div style={{ marginTop: 16 }}>
-          <label style={labelStyle}>Who is the key client relationship contact?</label>
-          <AutoTextarea name="clientRelationshipContact" placeholder="Name, title" value={form.clientRelationshipContact!} onChange={set} />
-          <label style={{ ...labelStyle, marginTop: 20 }}>How does the Duo connect with them directly?</label>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-            {['Monthly strategic check-in', 'Quarterly relationship review', 'At key milestones', 'Ad hoc'].map(opt => (
-              <label key={opt} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13 }}>
-                <input type="radio" name="clientConnectionCadence" checked={form.clientConnectionCadence === opt} onChange={() => set('clientConnectionCadence', opt)} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, cursor: 'pointer' }} />
-                {opt}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div style={dividerStyle} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 36, marginBottom: 4 }}>
           <div style={sectionTitleStyle}>Account Ambition</div>
           <button type="button" disabled={!!aiLoading['ambition']} onClick={() => callAI('ambition', 'accountAmbition')} style={btnStyle}>{aiLoading['ambition'] ? '...' : form.accountAmbition ? 'Use AI to sharpen' : 'Use AI to help write'}</button>
@@ -546,6 +530,27 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
           </div>
         </div>
         <Field label="Any additional Executive Sponsor comments from Duo review (optional)" name="esComments" placeholder="ES notes and sign-off comments..." value={(form as any).esComments || ''} onChange={set} />
+
+        <div style={dividerStyle} />
+        <div style={sectionTitleStyle}>Senior Client Relationships</div>
+        <div style={{ marginTop: 16 }}>
+          <label style={labelStyle}>Who is our most senior client contact?</label>
+          <AutoTextarea name="clientRelationshipContact" placeholder="Name, title" value={form.clientRelationshipContact!} onChange={set} />
+          <label style={{ ...labelStyle, marginTop: 20 }}>How do we approach the senior client relationship?</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {[
+              'The Duo leads this relationship directly',
+              'The Duo leads, with ES present at key moments',
+              'The Duo and ES share this relationship equally',
+              'The ES leads, with Duo in support',
+            ].map(opt => (
+              <label key={opt} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                <input type="radio" name="clientConnectionCadence" checked={form.clientConnectionCadence === opt} onChange={() => set('clientConnectionCadence', opt)} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, cursor: 'pointer' }} />
+                {opt}
+              </label>
+            ))}
+          </div>
+        </div>
 
         <div style={dividerStyle} />
         <SectionHeader title="Growth Accountability" aiKey="growth" field="growthOpportunity" />
