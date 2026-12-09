@@ -369,30 +369,6 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         </div>
         </div>
 
-        <Field label="How will we review the organic growth plan together?" name="esGrowthReview" placeholder="e.g., As a standing item in every trio meeting / At key project milestones..." value={form.esGrowthReview!} onChange={set} />
-
-        <div style={{ marginTop: 20 }}>
-          <label style={labelStyle}>What internal role does the ES play?</label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-          {[{ value: 'Advocate', desc: 'champions the account internally, protects resources' }, { value: 'Standby support', desc: 'account planning, brainstorms, gut checks, as directed by the Duo' }].map(({ value, desc }) => {
-            const selected: string[] = (() => { try { return JSON.parse(form.esInternalRoles || '[]') } catch { return [] } })()
-            const checked = selected.includes(value)
-            return (
-              <label key={value} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: 13 }}>
-                <input type="checkbox" checked={checked} onChange={() => {
-                  const next = checked ? selected.filter(m => m !== value) : [...selected, value]
-                  set('esInternalRoles', JSON.stringify(next))
-                }} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, marginTop: 2, cursor: 'pointer' }} />
-                <span>{desc ? <><strong>{value}</strong><span style={{ color: '#888', fontSize: 12 }}> — {desc}</span></> : value}</span>
-              </label>
-            )
-          })}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 13, flexShrink: 0, color: '#555' }}>Other:</span>
-            <input type="text" value={form.esInternalRoleOther || ''} onChange={e => set('esInternalRoleOther', e.target.value)} placeholder="Describe..." style={{ ...inputStyle, fontSize: 13 }} />
-          </div>
-        </div>
-        </div>
 
         <div style={{ fontSize: 11, fontWeight: 'bold', color: '#378ADD', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 28, marginBottom: 2 }}>Client-facing</div>
         <div style={{ marginTop: 20 }}>
