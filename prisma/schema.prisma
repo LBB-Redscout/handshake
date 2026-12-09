@@ -94,6 +94,7 @@ model Handshake {
   duoPartnerId         String?
   executiveSponsor     String    @default("")
   accountAmbition      String    @default("") @db.Text
+  projectAmbition      String    @default("") @db.Text
   commitment1          String    @default("") @db.Text
   commitment2          String    @default("") @db.Text
   commitment3          String    @default("") @db.Text

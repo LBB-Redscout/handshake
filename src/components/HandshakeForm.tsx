@@ -6,7 +6,7 @@ import { signOut } from 'next-auth/react'
 
 type HandshakeData = {
   accountName?: string; date?: string; duoPartnerEmail?: string; executiveSponsor?: string
-  accountAmbition?: string; commitment1?: string; commitment2?: string; commitment3?: string
+  accountAmbition?: string; projectAmbition?: string; commitment1?: string; commitment2?: string; commitment3?: string
   esRoleDefinition?: string; esRole?: string; esInvolvement?: string; esComments?: string; esMeetings?: string; esConnectionMethods?: string; esGrowthReview?: string; esRoles?: string; esRoleOther?: string; esInternalReviews?: string; esInternalRoles?: string; esInternalRoleOther?: string; esClientAttendance?: string; clientsExperience?: string; teamExperience?: string
   clientRelationshipContact?: string; clientConnectionCadence?: string
   teamSeniorAdvisorName?: string; teamSeniorAdvisorAlloc?: string
@@ -134,6 +134,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     duoPartnerEmail: initialData?.duoPartner?.email || initialData?.duoPartnerEmail || '',
     executiveSponsor: initialData?.executiveSponsor || '',
     accountAmbition: initialData?.accountAmbition || '',
+    projectAmbition: initialData?.projectAmbition || '',
     commitment1: initialData?.commitment1 || '',
     commitment2: initialData?.commitment2 || '',
     clientRelationshipContact: initialData?.clientRelationshipContact || '',
@@ -397,11 +398,15 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
 
         <div style={dividerStyle} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 36, marginBottom: 4 }}>
-          <div style={sectionTitleStyle}>Account Ambition</div>
-          <button type="button" disabled={!!aiLoading['ambition']} onClick={() => callAI('ambition', 'accountAmbition')} style={btnStyle}>{aiLoading['ambition'] ? '...' : form.accountAmbition ? 'Use AI to sharpen' : 'Use AI to help write'}</button>
+          <div style={sectionTitleStyle}>Ambition</div>
+          <button type="button" disabled={!!aiLoading['ambition']} onClick={() => callAI('ambition', 'accountAmbition')} style={btnStyle}>{aiLoading['ambition'] ? '...' : (form.accountAmbition || form.projectAmbition) ? 'Use AI to sharpen' : 'Use AI to help write'}</button>
         </div>
-        <label style={labelStyle}>In one sentence, what is our ambition for this account?</label>
-        <AutoTextarea name="accountAmbition" placeholder="e.g., Become their primary strategic partner / Double the scope / Own a new capability area" value={form.accountAmbition!} onChange={set} />
+        <div style={{ fontSize: 10, fontWeight: 700, color: '#378ADD', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 16, marginBottom: 2 }}>Account</div>
+        <label style={labelStyle}>What does this client relationship look like if we do our best work over the next 2–3 years?</label>
+        <AutoTextarea name="accountAmbition" placeholder="e.g., Become their primary strategic partner / Own a new capability area" value={form.accountAmbition!} onChange={set} />
+        <div style={{ fontSize: 10, fontWeight: 700, color: '#378ADD', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 24, marginBottom: 2 }}>This Project</div>
+        <label style={labelStyle}>What does winning on this SOW look like?</label>
+        <AutoTextarea name="projectAmbition" placeholder="e.g., Deliver work that opens the door to phase 2 / Prove we can lead strategy end-to-end" value={form.projectAmbition!} onChange={set} />
 
         <div style={dividerStyle} />
         <SectionHeader title="Our Commitments" aiKey="commitments" field="commitment1" />
