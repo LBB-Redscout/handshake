@@ -382,7 +382,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         <div style={sectionTitleStyle}>Client Relationship Rhythm</div>
         <div style={{ marginTop: 16 }}>
           <label style={labelStyle}>Who is the key client relationship contact?</label>
-          <AutoTextarea name="clientRelationshipContact" placeholder="e.g., Matt Chen, CMO" value={form.clientRelationshipContact!} onChange={set} />
+          <AutoTextarea name="clientRelationshipContact" placeholder="Name, title" value={form.clientRelationshipContact!} onChange={set} />
           <label style={{ ...labelStyle, marginTop: 20 }}>How does the Duo connect with them directly?</label>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
             {['Monthly strategic check-in', 'Quarterly relationship review', 'At key milestones', 'Ad hoc'].map(opt => (
