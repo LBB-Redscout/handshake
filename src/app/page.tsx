@@ -12,7 +12,10 @@ export default async function HandshakeDashboard() {
   const currentUser = await prisma.user.findUnique({ where: { email: session.user.email } })
   const userId = currentUser?.id || ''
 
+  const isAdmin = session.user.email === 'leah.brierbienstock@redscout.com'
+
   const handshakes = await prisma.handshake.findMany({
+    where: isAdmin ? undefined : userId ? { OR: [{ duoCreatorId: userId }, { duoPartnerId: userId }] } : { duoCreatorId: userId },
     include: {
       duoCreator: { select: { id: true, name: true, email: true } },
       duoPartner: { select: { id: true, name: true, email: true } },
