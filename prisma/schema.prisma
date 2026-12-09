@@ -97,6 +97,7 @@ model Handshake {
   commitment1          String    @default("") @db.Text
   commitment2          String    @default("") @db.Text
   commitment3          String    @default("") @db.Text
+  esRoleDefinition     String    @default("")
   esRole               String    @default("") @db.Text
   esInvolvement        String    @default("") @db.Text
   esComments           String    @default("") @db.Text

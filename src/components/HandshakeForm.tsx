@@ -7,7 +7,7 @@ import { signOut } from 'next-auth/react'
 type HandshakeData = {
   accountName?: string; date?: string; duoPartnerEmail?: string; executiveSponsor?: string
   accountAmbition?: string; commitment1?: string; commitment2?: string; commitment3?: string
-  esRole?: string; esInvolvement?: string; esComments?: string; esMeetings?: string; esConnectionMethods?: string; esGrowthReview?: string; esRoles?: string; esRoleOther?: string; esInternalReviews?: string; esInternalRoles?: string; esInternalRoleOther?: string; esClientAttendance?: string; clientsExperience?: string; teamExperience?: string
+  esRoleDefinition?: string; esRole?: string; esInvolvement?: string; esComments?: string; esMeetings?: string; esConnectionMethods?: string; esGrowthReview?: string; esRoles?: string; esRoleOther?: string; esInternalReviews?: string; esInternalRoles?: string; esInternalRoleOther?: string; esClientAttendance?: string; clientsExperience?: string; teamExperience?: string
   clientRelationshipContact?: string; clientConnectionCadence?: string
   teamSeniorAdvisorName?: string; teamSeniorAdvisorAlloc?: string
   teamDuoCSName?: string; teamDuoCSAlloc?: string
@@ -142,6 +142,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     teamContentLeadName: initialData?.teamContentLeadName || '',
     teamContentLeadAlloc: initialData?.teamContentLeadAlloc || '',
     teamDelivery: initialData?.teamDelivery || '[]',
+    esRoleDefinition: initialData?.esRoleDefinition || '',
     esRole: initialData?.esRole || '',
     esInvolvement: initialData?.esInvolvement || '',
     esComments: initialData?.esComments || '',
@@ -260,7 +261,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 36, marginBottom: 4 }}>
       <div style={sectionTitleStyle}>{title}</div>
       <button type="button" disabled={!!aiLoading[aiKey]} onClick={() => callAI(aiKey, field)} style={btnStyle}>
-        {aiLoading[aiKey] ? '...' : !!(form as any)[field] ? '✦ Sharpen' : '✦ Write'}
+        {aiLoading[aiKey] ? '...' : !!(form as any)[field] ? 'Use AI to sharpen' : 'Use AI to help write'}
       </button>
     </div>
   )
@@ -346,7 +347,6 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
             <div style={{ fontSize: 10, fontWeight: 700, color: '#6b6b68', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Allocation</div>
           </div>
           {[
-            { label: 'Senior Advisor', nameKey: 'teamSeniorAdvisorName', allocKey: 'teamSeniorAdvisorAlloc' },
             { label: 'CS (Duo)', nameKey: 'teamDuoCSName', allocKey: 'teamDuoCSAlloc' },
             { label: 'Strategy / Design (Duo)', nameKey: 'teamDuoStratDesignName', allocKey: 'teamDuoStratDesignAlloc' },
             { label: 'Content Lead', nameKey: 'teamContentLeadName', allocKey: 'teamContentLeadAlloc' },
@@ -397,7 +397,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         <div style={dividerStyle} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 36, marginBottom: 4 }}>
           <div style={sectionTitleStyle}>Account Ambition</div>
-          <button type="button" disabled={!!aiLoading['ambition']} onClick={() => callAI('ambition', 'accountAmbition')} style={btnStyle}>{aiLoading['ambition'] ? '...' : form.accountAmbition ? '✦ Sharpen' : '✦ Write'}</button>
+          <button type="button" disabled={!!aiLoading['ambition']} onClick={() => callAI('ambition', 'accountAmbition')} style={btnStyle}>{aiLoading['ambition'] ? '...' : form.accountAmbition ? 'Use AI to sharpen' : 'Use AI to help write'}</button>
         </div>
         <label style={labelStyle}>In one sentence, what is our ambition for this account?</label>
         <AutoTextarea name="accountAmbition" placeholder="e.g., Become their primary strategic partner / Double the scope / Own a new capability area" value={form.accountAmbition!} onChange={set} />
@@ -410,6 +410,23 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
 
         <div style={dividerStyle} />
         <div style={sectionTitleStyle}>Working with the Executive Sponsor</div>
+
+        <div style={{ marginTop: 16 }}>
+          <label style={labelStyle}>How do we define the ES's role on this account?</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {[
+              { value: 'Advisor', desc: 'strategic counsel, available to the Duo as directed' },
+              { value: 'Advocate', desc: 'champions the account internally, protects resources' },
+              { value: 'Active participant', desc: 'engaged in delivery and select client moments' },
+              { value: 'Executive presence', desc: 'brought in for C-suite or high-stakes moments only' },
+            ].map(({ value, desc }) => (
+              <label key={value} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                <input type="radio" name="esRoleDefinition" checked={form.esRoleDefinition === value} onChange={() => set('esRoleDefinition', value)} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, marginTop: 2, cursor: 'pointer' }} />
+                <span><strong>{value}</strong><span style={{ color: '#888', fontSize: 12 }}> — {desc}</span></span>
+              </label>
+            ))}
+          </div>
+        </div>
 
         <div style={{ fontSize: 11, fontWeight: 'bold', color: '#378ADD', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 28, marginBottom: 2 }}>Internal</div>
         <div style={{ marginTop: 20 }}>
