@@ -8,6 +8,7 @@ type HandshakeData = {
   accountName?: string; date?: string; duoPartnerEmail?: string; executiveSponsor?: string
   accountAmbition?: string; commitment1?: string; commitment2?: string; commitment3?: string
   esRole?: string; esInvolvement?: string; esComments?: string; esMeetings?: string; esConnectionMethods?: string; esGrowthReview?: string; esRoles?: string; esRoleOther?: string; esInternalReviews?: string; esInternalRoles?: string; esInternalRoleOther?: string; esClientAttendance?: string; clientsExperience?: string; teamExperience?: string
+  clientRelationshipContact?: string; clientConnectionCadence?: string
   teamSeniorAdvisorName?: string; teamSeniorAdvisorAlloc?: string
   teamDuoCSName?: string; teamDuoCSAlloc?: string
   teamDuoStratDesignName?: string; teamDuoStratDesignAlloc?: string
@@ -130,6 +131,8 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     accountAmbition: initialData?.accountAmbition || '',
     commitment1: initialData?.commitment1 || '',
     commitment2: initialData?.commitment2 || '',
+    clientRelationshipContact: initialData?.clientRelationshipContact || '',
+    clientConnectionCadence: initialData?.clientConnectionCadence || '',
     teamSeniorAdvisorName: initialData?.teamSeniorAdvisorName || '',
     teamSeniorAdvisorAlloc: initialData?.teamSeniorAdvisorAlloc || '',
     teamDuoCSName: initialData?.teamDuoCSName || '',
@@ -372,6 +375,22 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
               </div>
             ))}
             <button type="button" onClick={() => updateDelivery([...deliveryTeam, { name: '', role: '', alloc: '' }])} style={{ fontSize: 12, color: '#378ADD', border: 'none', background: 'none', cursor: 'pointer', padding: 0, marginTop: 4 }}>+ Add team member</button>
+          </div>
+        </div>
+
+        <div style={dividerStyle} />
+        <div style={sectionTitleStyle}>Client Relationship Rhythm</div>
+        <div style={{ marginTop: 16 }}>
+          <label style={labelStyle}>Who is the key client relationship contact?</label>
+          <AutoTextarea name="clientRelationshipContact" placeholder="e.g., Matt Chen, CMO" value={form.clientRelationshipContact!} onChange={set} />
+          <label style={{ ...labelStyle, marginTop: 20 }}>How does the Duo connect with them directly?</label>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            {['Monthly strategic check-in', 'Quarterly relationship review', 'At key milestones', 'Ad hoc'].map(opt => (
+              <label key={opt} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13 }}>
+                <input type="radio" name="clientConnectionCadence" checked={form.clientConnectionCadence === opt} onChange={() => set('clientConnectionCadence', opt)} style={{ width: 14, height: 14, accentColor: '#378ADD', flexShrink: 0, cursor: 'pointer' }} />
+                {opt}
+              </label>
+            ))}
           </div>
         </div>
 

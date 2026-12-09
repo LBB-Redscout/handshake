@@ -148,6 +148,8 @@ model Handshake {
   growthOpportunity    String    @default("") @db.Text
   growthNearTerm       String    @default("") @db.Text
   growthCadence        String    @default("") @db.Text
+  clientRelationshipContact  String    @default("")
+  clientConnectionCadence    String    @default("")
   teamSeniorAdvisorName    String    @default("")
   teamSeniorAdvisorAlloc   String    @default("")
   teamDuoCSName            String    @default("")
