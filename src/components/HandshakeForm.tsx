@@ -402,7 +402,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
           <button type="button" disabled={!!aiLoading['ambition']} onClick={() => callAI('ambition', 'accountAmbition')} style={btnStyle}>{aiLoading['ambition'] ? '...' : (form.accountAmbition || form.projectAmbition) ? 'Use AI to sharpen' : 'Use AI to help write'}</button>
         </div>
         <div style={{ fontSize: 10, fontWeight: 700, color: '#378ADD', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 16, marginBottom: 2 }}>Account</div>
-        <label style={labelStyle}>What does this client relationship look like if we do our best work over the next 2–3 years?</label>
+        <label style={labelStyle}>What does this client relationship look like if we do our best work?</label>
         <AutoTextarea name="accountAmbition" placeholder="e.g., Become their primary strategic partner / Own a new capability area" value={form.accountAmbition!} onChange={set} />
         <div style={{ fontSize: 10, fontWeight: 700, color: '#378ADD', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 24, marginBottom: 2 }}>This Project</div>
         <label style={labelStyle}>What does winning on this SOW look like?</label>
