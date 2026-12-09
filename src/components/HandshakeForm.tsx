@@ -409,12 +409,6 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         <AutoTextarea name="projectAmbition" placeholder="e.g., Deliver work that opens the door to phase 2 / Prove we can lead strategy end-to-end" value={form.projectAmbition!} onChange={set} />
 
         <div style={dividerStyle} />
-        <SectionHeader title="Our Commitments" aiKey="commitments" field="commitment1" />
-        <div style={sectionSubtitleStyle}>The three things we commit to delivering for this account</div>
-        <Field label="Commitment 1" name="commitment1" placeholder="We commit to..." value={form.commitment1!} onChange={set} />
-        <Field label="Commitment 2" name="commitment2" placeholder="We commit to..." value={form.commitment2!} onChange={set} />
-
-        <div style={dividerStyle} />
         <div style={sectionTitleStyle}>Working with the Executive Sponsor</div>
 
         <div style={{ marginTop: 16 }}>
