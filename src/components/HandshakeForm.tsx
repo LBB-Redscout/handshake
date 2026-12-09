@@ -13,6 +13,11 @@ type HandshakeData = {
   teamDuoCSName?: string; teamDuoCSAlloc?: string
   teamDuoStratDesignName?: string; teamDuoStratDesignAlloc?: string
   teamContentLeadName?: string; teamContentLeadAlloc?: string
+  teamStratContentLeadName?: string; teamStratContentLeadAlloc?: string
+  teamDesignContentLeadName?: string; teamDesignContentLeadAlloc?: string
+  teamStratSupportName?: string; teamStratSupportAlloc?: string
+  teamDesignSupportName?: string; teamDesignSupportAlloc?: string
+  teamCSSupportName?: string; teamCSSupportAlloc?: string
   teamDelivery?: string
   esExperience?: string; nonNegotiable?: string; decisionsJoint?: string; tensionAreas?: string
   csRole?: string; stratDesignRole?: string; clientPushResponse?: string; clientDisagreement?: string
@@ -141,6 +146,16 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     teamDuoStratDesignAlloc: initialData?.teamDuoStratDesignAlloc || '',
     teamContentLeadName: initialData?.teamContentLeadName || '',
     teamContentLeadAlloc: initialData?.teamContentLeadAlloc || '',
+    teamStratContentLeadName: initialData?.teamStratContentLeadName || '',
+    teamStratContentLeadAlloc: initialData?.teamStratContentLeadAlloc || '',
+    teamDesignContentLeadName: initialData?.teamDesignContentLeadName || '',
+    teamDesignContentLeadAlloc: initialData?.teamDesignContentLeadAlloc || '',
+    teamStratSupportName: initialData?.teamStratSupportName || '',
+    teamStratSupportAlloc: initialData?.teamStratSupportAlloc || '',
+    teamDesignSupportName: initialData?.teamDesignSupportName || '',
+    teamDesignSupportAlloc: initialData?.teamDesignSupportAlloc || '',
+    teamCSSupportName: initialData?.teamCSSupportName || '',
+    teamCSSupportAlloc: initialData?.teamCSSupportAlloc || '',
     teamDelivery: initialData?.teamDelivery || '[]',
     esRoleDefinition: initialData?.esRoleDefinition || '',
     esRole: initialData?.esRole || '',
@@ -347,9 +362,11 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
             <div style={{ fontSize: 10, fontWeight: 700, color: '#6b6b68', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Allocation</div>
           </div>
           {[
-            { label: 'CS (Duo)', nameKey: 'teamDuoCSName', allocKey: 'teamDuoCSAlloc' },
-            { label: 'Strategy / Design (Duo)', nameKey: 'teamDuoStratDesignName', allocKey: 'teamDuoStratDesignAlloc' },
-            { label: 'Content Lead', nameKey: 'teamContentLeadName', allocKey: 'teamContentLeadAlloc' },
+            { label: 'Strategy Content Lead', nameKey: 'teamStratContentLeadName', allocKey: 'teamStratContentLeadAlloc' },
+            { label: 'Design Content Lead', nameKey: 'teamDesignContentLeadName', allocKey: 'teamDesignContentLeadAlloc' },
+            { label: 'Strategy Support', nameKey: 'teamStratSupportName', allocKey: 'teamStratSupportAlloc' },
+            { label: 'Design Support', nameKey: 'teamDesignSupportName', allocKey: 'teamDesignSupportAlloc' },
+            { label: 'CS Support', nameKey: 'teamCSSupportName', allocKey: 'teamCSSupportAlloc' },
           ].map(({ label, nameKey, allocKey }) => (
             <div key={nameKey} style={{ display: 'grid', gridTemplateColumns: '180px 1fr 80px', gap: '8px 16px', marginBottom: 10, alignItems: 'end' }}>
               <div style={{ fontSize: 13, color: '#555', paddingBottom: 6 }}>{label}</div>
