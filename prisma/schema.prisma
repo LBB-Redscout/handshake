@@ -146,7 +146,17 @@ model Handshake {
   esTrigger            String    @default("") @db.Text
   earlyWarning         String    @default("") @db.Text
   growthOpportunity    String    @default("") @db.Text
+  growthNearTerm       String    @default("") @db.Text
   growthCadence        String    @default("") @db.Text
+  teamSeniorAdvisorName    String    @default("")
+  teamSeniorAdvisorAlloc   String    @default("")
+  teamDuoCSName            String    @default("")
+  teamDuoCSAlloc           String    @default("")
+  teamDuoStratDesignName   String    @default("")
+  teamDuoStratDesignAlloc  String    @default("")
+  teamContentLeadName      String    @default("")
+  teamContentLeadAlloc     String    @default("")
+  teamDelivery             String    @default("[]")
   status               String    @default("draft")
   creatorSignedAt      DateTime?
   partnerSignedAt      DateTime?

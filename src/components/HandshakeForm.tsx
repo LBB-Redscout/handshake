@@ -8,11 +8,16 @@ type HandshakeData = {
   accountName?: string; date?: string; duoPartnerEmail?: string; executiveSponsor?: string
   accountAmbition?: string; commitment1?: string; commitment2?: string; commitment3?: string
   esRole?: string; esInvolvement?: string; esComments?: string; esMeetings?: string; esConnectionMethods?: string; esGrowthReview?: string; esRoles?: string; esRoleOther?: string; esInternalReviews?: string; esInternalRoles?: string; esInternalRoleOther?: string; esClientAttendance?: string; clientsExperience?: string; teamExperience?: string
+  teamSeniorAdvisorName?: string; teamSeniorAdvisorAlloc?: string
+  teamDuoCSName?: string; teamDuoCSAlloc?: string
+  teamDuoStratDesignName?: string; teamDuoStratDesignAlloc?: string
+  teamContentLeadName?: string; teamContentLeadAlloc?: string
+  teamDelivery?: string
   esExperience?: string; nonNegotiable?: string; decisionsJoint?: string; tensionAreas?: string
   csRole?: string; stratDesignRole?: string; clientPushResponse?: string; clientDisagreement?: string
   csEnergy?: string; stratDesignEnergy?: string; csFeedback?: string; stratDesignFeedback?: string
   csWhenHard?: string; stratDesignWhenHard?: string; esTrigger?: string
-  earlyWarning?: string; growthOpportunity?: string; growthCadence?: string
+  earlyWarning?: string; growthOpportunity?: string; growthNearTerm?: string; growthCadence?: string
   feedbackDuoRealtime?: string; feedbackDuoCheckin?: string; feedbackDuoDisagreement?: string
   feedbackTeamRaise?: string; feedbackTeamReceive?: string; feedbackTeamLoop?: string
   feedbackToTeamFreq?: string; feedbackToTeamBalance?: string; feedbackToTeamRetros?: string
@@ -86,6 +91,13 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
   const [aiLoading, setAiLoading] = useState<Record<string, boolean>>({})
   const [sowText, setSowText] = useState('')
   const [sowLoading, setSowLoading] = useState(false)
+  const [deliveryTeam, setDeliveryTeam] = useState<{name: string; role: string; alloc: string}[]>(
+    (() => { try { return JSON.parse(initialData?.teamDelivery || '[]') } catch { return [] } })()
+  )
+  const updateDelivery = (members: {name: string; role: string; alloc: string}[]) => {
+    setDeliveryTeam(members)
+    set('teamDelivery', JSON.stringify(members))
+  }
 
   const handleSowUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -118,7 +130,15 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     accountAmbition: initialData?.accountAmbition || '',
     commitment1: initialData?.commitment1 || '',
     commitment2: initialData?.commitment2 || '',
-    commitment3: initialData?.commitment3 || '',
+    teamSeniorAdvisorName: initialData?.teamSeniorAdvisorName || '',
+    teamSeniorAdvisorAlloc: initialData?.teamSeniorAdvisorAlloc || '',
+    teamDuoCSName: initialData?.teamDuoCSName || '',
+    teamDuoCSAlloc: initialData?.teamDuoCSAlloc || '',
+    teamDuoStratDesignName: initialData?.teamDuoStratDesignName || '',
+    teamDuoStratDesignAlloc: initialData?.teamDuoStratDesignAlloc || '',
+    teamContentLeadName: initialData?.teamContentLeadName || '',
+    teamContentLeadAlloc: initialData?.teamContentLeadAlloc || '',
+    teamDelivery: initialData?.teamDelivery || '[]',
     esRole: initialData?.esRole || '',
     esInvolvement: initialData?.esInvolvement || '',
     esComments: initialData?.esComments || '',
@@ -150,6 +170,7 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
     esTrigger: initialData?.esTrigger || '[]',
     earlyWarning: initialData?.earlyWarning || '[]',
     growthOpportunity: initialData?.growthOpportunity || '',
+    growthNearTerm: initialData?.growthNearTerm || '',
     growthCadence: initialData?.growthCadence || '',
     feedbackDuoRealtime: initialData?.feedbackDuoRealtime || '',
     feedbackDuoCheckin: initialData?.feedbackDuoCheckin || '',
@@ -313,6 +334,48 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         </div>
 
         <div style={dividerStyle} />
+        <div style={sectionTitleStyle}>Team Composition</div>
+
+        <div style={{ marginTop: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr 80px', gap: '8px 16px', marginBottom: 10 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, color: '#6b6b68', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Role</div>
+            <div style={{ fontSize: 10, fontWeight: 700, color: '#6b6b68', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Name</div>
+            <div style={{ fontSize: 10, fontWeight: 700, color: '#6b6b68', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Allocation</div>
+          </div>
+          {[
+            { label: 'Senior Advisor', nameKey: 'teamSeniorAdvisorName', allocKey: 'teamSeniorAdvisorAlloc' },
+            { label: 'CS (Duo)', nameKey: 'teamDuoCSName', allocKey: 'teamDuoCSAlloc' },
+            { label: 'Strategy / Design (Duo)', nameKey: 'teamDuoStratDesignName', allocKey: 'teamDuoStratDesignAlloc' },
+            { label: 'Content Lead', nameKey: 'teamContentLeadName', allocKey: 'teamContentLeadAlloc' },
+          ].map(({ label, nameKey, allocKey }) => (
+            <div key={nameKey} style={{ display: 'grid', gridTemplateColumns: '180px 1fr 80px', gap: '8px 16px', marginBottom: 10, alignItems: 'end' }}>
+              <div style={{ fontSize: 13, color: '#555', paddingBottom: 6 }}>{label}</div>
+              <input type="text" value={(form as any)[nameKey] || ''} onChange={e => set(nameKey, e.target.value)} placeholder="Name" style={inputStyle} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                <input type="text" value={(form as any)[allocKey] || ''} onChange={e => set(allocKey, e.target.value)} placeholder="0" style={{ ...inputStyle, width: 36 }} />
+                <span style={{ fontSize: 12, color: '#555', flexShrink: 0 }}>%</span>
+              </div>
+            </div>
+          ))}
+
+          <div style={{ marginTop: 20 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: '#1a1a18', marginBottom: 10 }}>Content & Delivery Team</div>
+            {deliveryTeam.map((member, i) => (
+              <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 80px 24px', gap: 8, marginBottom: 8, alignItems: 'end' }}>
+                <input type="text" value={member.name} onChange={e => { const next = [...deliveryTeam]; next[i] = { ...next[i], name: e.target.value }; updateDelivery(next) }} placeholder="Name" style={inputStyle} />
+                <input type="text" value={member.role} onChange={e => { const next = [...deliveryTeam]; next[i] = { ...next[i], role: e.target.value }; updateDelivery(next) }} placeholder="Role" style={inputStyle} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <input type="text" value={member.alloc} onChange={e => { const next = [...deliveryTeam]; next[i] = { ...next[i], alloc: e.target.value }; updateDelivery(next) }} placeholder="0" style={{ ...inputStyle, width: 36 }} />
+                  <span style={{ fontSize: 12, color: '#555', flexShrink: 0 }}>%</span>
+                </div>
+                <button type="button" onClick={() => updateDelivery(deliveryTeam.filter((_, j) => j !== i))} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#aaa', fontSize: 18, padding: 0, lineHeight: 1 }}>×</button>
+              </div>
+            ))}
+            <button type="button" onClick={() => updateDelivery([...deliveryTeam, { name: '', role: '', alloc: '' }])} style={{ fontSize: 12, color: '#378ADD', border: 'none', background: 'none', cursor: 'pointer', padding: 0, marginTop: 4 }}>+ Add team member</button>
+          </div>
+        </div>
+
+        <div style={dividerStyle} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 36, marginBottom: 4 }}>
           <div style={sectionTitleStyle}>Account Ambition</div>
           <button type="button" disabled={!!aiLoading['ambition']} onClick={() => callAI('ambition', 'accountAmbition')} style={btnStyle}>{aiLoading['ambition'] ? '...' : form.accountAmbition ? '✦ Sharpen' : '✦ Write'}</button>
@@ -325,7 +388,6 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
         <div style={sectionSubtitleStyle}>The three things we commit to delivering for this account</div>
         <Field label="Commitment 1" name="commitment1" placeholder="We commit to..." value={form.commitment1!} onChange={set} />
         <Field label="Commitment 2" name="commitment2" placeholder="We commit to..." value={form.commitment2!} onChange={set} />
-        <Field label="Commitment 3" name="commitment3" placeholder="We commit to..." value={form.commitment3!} onChange={set} />
 
         <div style={dividerStyle} />
         <div style={sectionTitleStyle}>Working with the Executive Sponsor</div>
@@ -451,7 +513,8 @@ export default function HandshakeForm({ initialData, mode, history = [] }: Props
 
         <div style={dividerStyle} />
         <SectionHeader title="Growth Accountability" aiKey="growth" field="growthOpportunity" />
-        <Field label="The white whale — the big thing we're building toward on this account:" name="growthOpportunity" placeholder="e.g., Become their primary strategic partner / Unlock a dedicated innovation budget..." value={form.growthOpportunity!} onChange={set} />
+        <Field label="The white whale — the big ambitious thing we're building toward on this account:" name="growthOpportunity" placeholder="e.g., Become their primary strategic partner / Unlock a dedicated innovation budget..." value={form.growthOpportunity!} onChange={set} />
+        <Field label="The natural next step — the organic extension of this SOW we could realistically land:" name="growthNearTerm" placeholder="e.g., A follow-on phase / Expanding into an adjacent team / A retainer..." value={form.growthNearTerm!} onChange={set} />
         <div>
           <label style={labelStyle}>How we'll make sure growth doesn't get buried under delivery:</label>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
